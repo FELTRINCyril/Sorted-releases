@@ -1,0 +1,48 @@
+name: Poser une question
+description: Une question sur l'installation ou l'utilisation de Sorted.
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > **Ce message sera public.** Tout le monde peut lire les issues de ce dépôt.
+        > Sorted affiche vos dépôts GitHub : n'y collez **jamais** de jeton d'accès ni de mot de
+        > passe, ni le nom d'un dépôt privé ou d'un projet que vous ne voulez pas rendre public,
+        > même dans une capture d'écran. Masquez-les avant d'envoyer.
+
+        Avant de demander, la réponse est peut-être déjà dans les
+        [questions fréquentes du site](https://feltrincyril.github.io/Sorted-releases/#questions).
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Votre question
+    validations:
+      required: true
+
+  - type: input
+    id: version-sorted
+    attributes:
+      label: Version de Sorted (facultatif)
+      description: "Dans Sorted : Réglages > Mises à jour > Version installée (par exemple 0.1.0 (1))."
+      placeholder: "0.1.0"
+    validations:
+      required: false
+
+  - type: input
+    id: version-systeme
+    attributes:
+      label: Version de macOS (facultatif)
+      placeholder: "macOS 27.2.1"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confidentialite
+    attributes:
+      label: Confidentialité
+      options:
+        - label: Je n'ai mis aucune information personnelle (jeton d'accès, nom de dépôt privé) dans ce message.
+          required: true

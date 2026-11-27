@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sorted - Vos dépôts GitHub, rangés par projet</title>
+  <meta name="description" content="Sorted rassemble tous vos dépôts GitHub, de plusieurs comptes et organisations, et les regroupe par projet : état du site, dernière version, pull requests, issues, notes et notifications. App native pour macOS 26, gratuite, sans pisteur.">
+  <meta name="theme-color" content="#0b0a14">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="icon" href="assets/img/sorted-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Sorted">
+  <meta property="og:title" content="Sorted - Vos dépôts GitHub, rangés par projet">
+  <meta property="og:description" content="Tous vos dépôts GitHub, rangés par projet. Une app native pour Mac, gratuite, qui ne peut ni supprimer ni renommer vos dépôts.">
+  <meta property="og:url" content="https://feltrincyril.github.io/Sorted-releases/">
+  <meta property="og:image" content="https://feltrincyril.github.io/Sorted-releases/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Icône de Sorted, deux branches blanches qui se rejoignent sur fond violet, avec la phrase : Tous vos dépôts GitHub, rangés par projet.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="assets/css/site.css?v=20261127">
+  <script src="assets/js/site.js?v=20261127" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="nav" id="haut">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#haut" aria-label="Sorted, retour en haut de la page">
+        <img src="assets/img/sorted-icon.png" alt="" width="28" height="28">
+        <span aria-hidden="true">Sorted</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav-links">
+          <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+          <li><a href="#securite">Sécurité</a></li>
+          <li><a href="#installation">Installation</a></li>
+          <li><a href="#questions">Questions</a></li>
+        </ul>
+      </nav>
+      <span class="nav-cta nav-soon js-soon">Bientôt</span>
+      <a class="nav-cta js-download js-live" href="https://github.com/FELTRINCyril/Sorted-releases/releases/latest" hidden>Télécharger</a>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" aria-labelledby="titre-hero">
+      <img class="hero-icon" src="assets/img/sorted-icon.png" alt="" width="96" height="96">
+      <h1 id="titre-hero">Tous vos dépôts GitHub, rangés par projet.</h1>
+      <p class="hero-sub">Sorted rassemble les dépôts de tous vos comptes et organisations GitHub, les regroupe par projet et montre où en est chacun : site, dernière version, pull requests, issues. Sans compte à créer, sans publicité, sans pisteur.</p>
+
+      <!-- Tant qu'aucune version n'est publiee : le bloc js-soon. A la premiere release,
+           assets/js/site.js affiche le bloc js-live a sa place, sans toucher a ce fichier. -->
+      <div class="download">
+        <div class="download-block js-soon">
+          <p class="soon-badge">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+            Bientôt disponible
+          </p>
+          <p class="download-meta">Sa sortie sera annoncée ici.</p>
+        </div>
+        <div class="download-block js-live" hidden>
+          <a class="btn btn-primary js-download" href="https://github.com/FELTRINCyril/Sorted-releases/releases/latest">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            Télécharger pour Mac
+          </a>
+          <p class="download-meta js-download-meta">Dernière version sur GitHub</p>
+        </div>
+        <p class="download-req">macOS 26 - Mac Apple Silicon ou Intel - Gratuit</p>
+        <p class="platform-note js-platform-note js-live" hidden></p>
+      </div>
+    </section>
+
+    <!-- ===== VISUEL PRINCIPAL (capture de l'app, donnees de demonstration) ===== -->
+    <section class="showcase" aria-label="Aperçu de l'application">
+      <div class="glow" aria-hidden="true"></div>
+      <figure class="window js-tilt">
+        <picture>
+          <source srcset="assets/captures/accueil-sombre.avif" type="image/avif">
+          <source srcset="assets/captures/accueil-sombre.webp" type="image/webp">
+          <img src="assets/captures/accueil-sombre.png" width="2268" height="1400"
+               alt="La fenêtre de Sorted, en apparence sombre. À gauche, la bibliothèque : tous les projets, favoris, actifs, archivés, puis l'activité, les notes et les propriétaires. Au centre, une proposition de regrouper deux dépôts, trois projets favoris avec l'état de leur site, leur dernière version, leurs pull requests et leurs issues, puis le tableau des projets actifs.">
+        </picture>
+      </figure>
+      <p class="showcase-note">Capture de Sorted, avec des données de démonstration.</p>
+    </section>
+
+    <!-- ===== FONCTIONNALITES ===== -->
+    <section class="features" id="fonctionnalites" aria-labelledby="titre-fonctionnalites">
+      <div class="section-head">
+        <h2 id="titre-fonctionnalites"><span class="line">Des dépôts partout.</span> <span class="line">Une seule fenêtre.</span></h2>
+        <p>Le code d'un côté, le site de l'autre, sur deux comptes et trois organisations : Sorted les réunit et vous dit où en est chaque projet.</p>
+      </div>
+
+      <div class="tiles">
+
+        <article class="tile tile-shot" data-reveal>
+          <div class="tile-text">
+            <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v4c0 4 5 3 5 7v3M17 5v4c0 4-5 3-5 7"/><circle cx="7" cy="4.5" r="1.8"/><circle cx="17" cy="4.5" r="1.8"/><circle cx="12" cy="20" r="1.8"/></svg>
+            <h3>Plusieurs dépôts, un projet</h3>
+            <p>Regroupez les dépôts qui vont ensemble, par exemple le code privé d'une app et le dépôt public de son site. Le projet affiche l'état du site, la dernière version publiée, les pull requests et les issues ouvertes. Chaque dépôt se modifie depuis son panneau : description, adresse du site, topics, archivage.</p>
+          </div>
+          <figure class="shot shot-right">
+            <picture>
+              <source srcset="assets/captures/projet.avif" type="image/avif">
+              <source srcset="assets/captures/projet.webp" type="image/webp">
+              <img src="assets/captures/projet.png" width="2268" height="1400" loading="lazy"
+                   alt="Un projet et ses deux dépôts : le site est en ligne, la dernière version et les pull requests et issues ouvertes sont affichées. À droite, le panneau d'un dépôt : rôle dans le projet, description, adresse du site, topics, notifications, masquer dans Sorted, archiver.">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="tile" data-reveal>
+          <div class="tile-text">
+            <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.2a6.5 6.5 0 0 1 3 5.8"/></svg>
+            <h3>Tous vos comptes</h3>
+            <p>Connectez plusieurs comptes GitHub et leurs organisations. Leurs dépôts arrivent dans la même liste, classés par propriétaire.</p>
+          </div>
+          <div class="vis vis-owners" aria-hidden="true">
+            <p class="ow"><i>P</i>Perso<span>10</span></p>
+            <p class="ow"><i class="o-2">P</i>Pro<span>4</span></p>
+            <p class="ow"><i class="o-3">S</i>studio-nord<span>7</span></p>
+          </div>
+        </article>
+
+        <article class="tile" data-reveal>
+          <div class="tile-text">
+            <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="6" rx="2"/><rect x="3.5" y="14" width="17" height="6" rx="2"/><path d="M12 10v4"/></svg>
+            <h3>Regroupement proposé</h3>
+            <p>Quand deux dépôts se nomment X et X-releases, Sorted propose de les réunir en un projet. Vous acceptez ou vous ignorez.</p>
+          </div>
+          <div class="vis vis-pair" aria-hidden="true">
+            <p class="pr">atlas<span>Code</span></p>
+            <p class="pr">atlas-releases<span>Site</span></p>
+            <p class="pr pr-sum">1 projet : Atlas</p>
+          </div>
+        </article>
+
+        <article class="tile" data-reveal>
+          <div class="tile-text">
+            <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <h3>Recherche, filtres et tri</h3>
+            <p>Cherchez dans les projets, dépôts, descriptions et topics. Filtrez, triez, et choisissez les colonnes du tableau.</p>
+          </div>
+          <div class="vis chips" aria-hidden="true">
+            <span class="chip chip-on">Propriétaire</span><span class="chip">Visibilité</span><span class="chip">Site</span><span class="chip">Langage</span><span class="chip">Topic</span><span class="chip">Activité</span>
+          </div>
+        </article>
+
+        <article class="tile tile-shot is-cut" data-reveal>
+          <div class="tile-text">
+            <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5"/><rect x="15.5" y="4" width="5" height="7" rx="1.5"/></svg>
+            <h3>Des notes en tableau</h3>
+            <p>Une idée, une chose à corriger, une étape de publication : notez-la sur son projet. Les notes se rangent en colonnes que vous renommez, ajoutez et réordonnez, et se déplacent en les glissant.</p>
+          </div>
+          <figure class="shot shot-notes">
+            <picture>
+              <source srcset="assets/captures/notes.avif" type="image/avif">
+              <source srcset="assets/captures/notes.webp" type="image/webp">
+              <img src="assets/captures/notes.png" width="2268" height="1400" loading="lazy"
+                   alt="Les notes de Sorted en trois colonnes, À faire, En cours et Terminé. Chaque note porte le nom de son projet, un titre et quelques mots.">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="tile" data-reveal>
+          <div class="tile-text">
+            <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/></svg>
+            <h3>L'état de chaque projet</h3>
+            <p>Site en ligne ou hors ligne, dernière version publiée, pull requests et issues ouvertes : tout se lit sans ouvrir github.com.</p>
+          </div>
+          <div class="vis vis-status" aria-hidden="true">
+            <p class="stt"><i class="dot d-green"></i><b>Site en ligne</b><span>v0.26</span></p>
+            <p class="stt"><i class="dot d-red"></i><b>Site hors ligne</b><span>v1.2</span></p>
+            <p class="stt"><i class="dot d-grey"></i><b>Pas de site</b><span>-</span></p>
+          </div>
+        </article>
+
+        <article class="tile" data-reveal>
+          <div class="tile-text">
+            <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>
+            <h3>Favoris et dépôts masqués</h3>
+            <p>Gardez en haut les projets qui comptent, et masquez les dépôts que vous ne voulez plus voir. Masquer ne change rien sur GitHub.</p>
+          </div>
+          <div class="vis chips" aria-hidden="true">
+            <span class="chip chip-on">Favoris</span><span class="chip">Actifs</span><span class="chip">Au calme</span><span class="chip">Archivés</span><span class="chip">Masqués</span>
+          </div>
+        </article>
+
+        <article class="tile tile-last" data-reveal>
+          <div class="tile-text">
+            <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h5"/></svg>
+            <h3>Modifier sans quitter l'app</h3>
+            <p>Description, adresse du site et topics se corrigent dans Sorted, qui les envoie à GitHub. Un dépôt s'archive et se désarchive de la même façon.</p>
+          </div>
+          <div class="vis chips" aria-hidden="true">
+            <span class="chip">app-mac</span><span class="chip">app-ios</span><span class="chip">site</span><span class="chip chip-on">Ajouter un topic</span>
+          </div>
+        </article>
+
+        <article class="tile tile-shot is-cut" data-reveal>
+          <div class="tile-text">
+            <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>
+            <h3>Activité et notifications</h3>
+            <p>Un fil rassemble ce qui s'est passé sur vos dépôts. macOS vous prévient quand un site passe hors ligne ou revient, quand une version est publiée, quand une pull request ou une issue est ouverte. Vous choisissez quoi recevoir.</p>
+          </div>
+          <figure class="shot shot-activity">
+            <picture>
+              <source srcset="assets/captures/activite.avif" type="image/avif">
+              <source srcset="assets/captures/activite.webp" type="image/webp">
+              <img src="assets/captures/activite.png" width="2268" height="1400" loading="lazy"
+                   alt="Le fil d'activité de Sorted, jour par jour : un site passé hors ligne, une pull request et une issue ouvertes, une version publiée, un site revenu en ligne. Chaque ligne propose de voir le projet ou d'ouvrir la page concernée.">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="tile tile-shot tile-row" data-reveal>
+          <div class="tile-text">
+            <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18l-1.8-5.4-5.7-1.8L10.2 9z"/><path d="M19 16.5v4M17 18.5h4"/></svg>
+            <h3>En option : confier une tâche à Claude Code</h3>
+            <p>Si Claude Code est installé sur votre Mac, Sorted peut lui confier une tâche sur la copie locale d'un dépôt, et vous la suivez en direct. Rien n'est enregistré ni envoyé sans votre validation : Sorted crée alors une branche et ouvre la page de la pull request.</p>
+          </div>
+          <div class="vis vis-task" aria-hidden="true">
+            <p class="tk">Corriger le lien de téléchargement de la page d'accueil<em>Rien n'est committé ni poussé sans votre accord.</em></p>
+            <p class="tk-actions"><span>Refuser</span><span class="is-main">Relire et publier...</span></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== SECURITE ===== -->
+    <section class="trust" id="securite" aria-labelledby="titre-securite">
+      <div class="section-head">
+        <h2 id="titre-securite"><span class="line">Sorted range.</span> <span class="line">Il ne supprime rien.</span></h2>
+        <p>Donner à une app l'accès à ses dépôts demande de savoir ce qu'elle peut y faire. Voici ce que Sorted peut faire, et ce qui lui est impossible.</p>
+      </div>
+
+      <div class="proofs" data-reveal>
+        <div class="proof-card">
+          <p class="proof-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.8 7.5-9.5V6z"/></svg>Ce que la connexion à GitHub garantit :</p>
+          <ul class="proof-list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Sorted passe par une app GitHub nommée "Sorted for repos", avec <b>un code que vous saisissez vous-même sur github.com</b> ;</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>il <b>ne demande jamais l'accès en écriture à votre code</b> ;</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>il <b>ne peut ni supprimer, ni renommer, ni transférer un dépôt</b>, ni changer sa visibilité ;</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>les jetons d'accès sont rangés dans le <b>Trousseau de macOS</b>.</span></li>
+          </ul>
+          <p class="proof-note">Sur GitHub, Sorted ne modifie que ce que vous lui demandez : la description, l'adresse du site et les topics d'un dépôt, et son archivage.</p>
+        </div>
+        <div class="proof-side">
+          <div class="proof-mini">
+            <p class="proof-k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>Ce qui reste dans l'app</p>
+            <p>Favoris, projets, notes et dépôts masqués n'existent que dans Sorted : ils ne sont jamais écrits sur GitHub.</p>
+          </div>
+          <div class="proof-mini">
+            <p class="proof-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.6-1.4A4.7 4.7 0 0 0 7 18.5z"/><path d="M4 4l16 16"/></svg>Ni compte, ni pisteur</p>
+            <p>Aucun compte à créer sur un serveur de Sorted, pas de publicité, pas de mesure d'audience.</p>
+          </div>
+          <div class="proof-mini">
+            <p class="proof-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Claude Code attend votre accord</p>
+            <p>Une tâche confiée à Claude Code n'enregistre et n'envoie rien tant que vous ne l'avez pas validée.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INSTALLATION ===== -->
+    <section class="install" id="installation" aria-labelledby="titre-installation">
+      <div class="section-head">
+        <h2 id="titre-installation">Installé en trois gestes.</h2>
+        <p>Sorted n'est pas sur le Mac App Store : il se télécharge ici, en image disque, signé par son développeur et validé par Apple (notarisé). <span class="nw">macOS 26</span> est nécessaire, sur un Mac Apple Silicon ou Intel.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <div class="step-vis" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="disk">
+              <rect x="22" y="18" width="76" height="84" rx="12" class="disk-body"/>
+              <circle cx="60" cy="56" r="20" class="disk-hole"/>
+              <circle cx="60" cy="56" r="5" class="disk-center"/>
+              <path d="M60 80v16m0 0-7-7m7 7 7-7" class="disk-arrow"/>
+            </svg>
+          </div>
+          <h3><span class="step-n" aria-hidden="true">1</span>Téléchargez</h3>
+          <p>Récupérez l'image disque de Sorted, puis ouvrez-la.</p>
+        </li>
+        <li class="step" data-reveal>
+          <div class="step-vis step-drag" aria-hidden="true">
+            <img src="assets/img/sorted-icon.png" alt="" width="64" height="64" loading="lazy">
+            <svg viewBox="0 0 60 20" class="drag-arrow"><path d="M2 10h52m0 0-7-7m7 7-7 7"/></svg>
+            <svg viewBox="0 0 64 52" class="folder"><path d="M4 10a5 5 0 0 1 5-5h14l6 6h26a5 5 0 0 1 5 5v27a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M24 33h16M28 25l4-4 4 4M32 21v12" class="folder-a"/></svg>
+          </div>
+          <h3><span class="step-n" aria-hidden="true">2</span>Glissez</h3>
+          <p>Faites glisser Sorted sur le dossier Applications.</p>
+        </li>
+        <li class="step" data-reveal>
+          <div class="step-vis" aria-hidden="true">
+            <div class="code-card">
+              <small>Votre code de connexion</small>
+              <b>7K2D-QF4M</b>
+              <span>Ouvrir github.com</span>
+            </div>
+          </div>
+          <h3><span class="step-n" aria-hidden="true">3</span>Connectez</h3>
+          <p>Ouvrez Sorted et connectez votre compte GitHub : l'app affiche un code, à saisir sur github.com.</p>
+        </li>
+      </ol>
+
+      <p class="install-after">Vous choisissez ensuite les comptes et les organisations dont Sorted peut voir les dépôts. D'autres comptes s'ajoutent dans les réglages.</p>
+    </section>
+
+    <!-- ===== QUESTIONS ===== -->
+    <section class="faq" id="questions" aria-labelledby="titre-questions">
+      <div class="section-head">
+        <h2 id="titre-questions">Questions fréquentes</h2>
+      </div>
+
+      <div class="accordion">
+        <div class="qa">
+          <h3><button type="button" aria-expanded="true" aria-controls="r1" id="q1"><span class="qa-q">Sorted peut-il supprimer ou abîmer mes <span class="nw">dépôts ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
+          <div class="qa-body" id="r1" role="region" aria-labelledby="q1">
+            <p>Non. Sorted ne peut ni supprimer, ni renommer, ni transférer un dépôt, ni changer sa visibilité, et il ne demande jamais l'accès en écriture à votre code.</p>
+            <p>Il modifie seulement ce que vous lui demandez : la description, l'adresse du site et les topics d'un dépôt, et son archivage.</p>
+          </div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" aria-expanded="true" aria-controls="r2" id="q2"><span class="qa-q">Comment Sorted se connecte-t-il à <span class="nw">GitHub ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
+          <div class="qa-body" id="r2" role="region" aria-labelledby="q2">
+            <p>Par une app GitHub nommée "Sorted for repos". Sorted affiche un code, vous le saisissez sur github.com, puis vous choisissez les comptes et les organisations concernés. Vous ne donnez jamais votre mot de passe GitHub à Sorted.</p>
+            <p>Les jetons d'accès obtenus sont rangés dans le Trousseau de macOS. L'accès se retire à tout moment depuis les réglages de votre compte GitHub.</p>
+          </div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" aria-expanded="true" aria-controls="r3" id="q3"><span class="qa-q">Mes données sont-elles envoyées quelque <span class="nw">part ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
+          <div class="qa-body" id="r3" role="region" aria-labelledby="q3">
+            <p>Il n'existe pas de serveur de Sorted : pas de compte à créer, pas de publicité, pas de mesure d'audience. L'app parle directement à GitHub depuis votre Mac.</p>
+            <p>Vos favoris, vos projets, vos notes et la liste des dépôts masqués restent dans l'app et ne sont jamais écrits sur GitHub.</p>
+          </div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" aria-expanded="true" aria-controls="r4" id="q4"><span class="qa-q">Regrouper ou masquer un dépôt change-t-il quelque chose sur <span class="nw">GitHub ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
+          <div class="qa-body" id="r4" role="region" aria-labelledby="q4">
+            <p>Non. Un projet est un rangement propre à Sorted : les dépôts restent où ils sont, sous leur nom. Un dépôt masqué disparaît de l'app, pas de GitHub, et se réaffiche depuis les réglages.</p>
+          </div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" aria-expanded="true" aria-controls="r5" id="q5"><span class="qa-q">Faut-il Claude <span class="nw">Code ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
+          <div class="qa-body" id="r5" role="region" aria-labelledby="q5">
+            <p>Non, c'est une option. Sans Claude Code, tout le reste de Sorted fonctionne.</p>
+            <p>Avec lui, vous pouvez confier une tâche sur la copie locale d'un dépôt et la suivre en direct. Rien n'est enregistré ni envoyé sans votre validation : Sorted crée alors une branche et ouvre la page de la pull request.</p>
+          </div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" aria-expanded="true" aria-controls="r6" id="q6"><span class="qa-q">Comment mettre à <span class="nw">jour ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
+          <div class="qa-body" id="r6" role="region" aria-labelledby="q6">
+            <p>Téléchargez l'image disque de la nouvelle version, sur la page <a href="versions.html">Toutes les versions</a>, et remplacez Sorted dans le dossier Applications, comme la première fois. Vos projets, vos notes et vos réglages sont gardés.</p>
+          </div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" aria-expanded="true" aria-controls="r7" id="q7"><span class="qa-q">Sur quel <span class="nw">Mac ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
+          <div class="qa-body" id="r7" role="region" aria-labelledby="q7">
+            <p>Un Mac Apple Silicon ou Intel, sous macOS 26 ou plus récent.</p>
+          </div>
+        </div>
+        <div class="qa">
+          <h3><button type="button" aria-expanded="true" aria-controls="r8" id="q8"><span class="qa-q">Comment signaler un <span class="nw">problème ?</span></span><span class="qa-sign" aria-hidden="true"></span></button></h3>
+          <div class="qa-body" id="r8" role="region" aria-labelledby="q8">
+            <p>Remplissez le formulaire <a data-issue="probleme" href="https://github.com/FELTRINCyril/Sorted-releases/issues/new?template=probleme.yml">Signaler un problème</a>, avec votre version de Sorted, celle de macOS et ce qui s'est passé.</p>
+            <p>Ces messages sont publics : n'y mettez jamais de jeton d'accès ni de mot de passe, ni le nom d'un dépôt privé, même dans une capture d'écran.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== APPEL FINAL ===== -->
+    <section class="final" aria-labelledby="titre-final">
+      <img src="assets/img/sorted-icon.png" alt="" width="72" height="72" loading="lazy">
+      <h2 id="titre-final">Vos projets, <span class="nw">enfin rangés.</span></h2>
+      <div class="download">
+        <div class="download-block js-soon">
+          <p class="soon-badge">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+            Bientôt disponible
+          </p>
+          <p class="download-meta">Sa sortie sera annoncée ici.</p>
+        </div>
+        <div class="download-block js-live" hidden>
+          <a class="btn btn-primary js-download" href="https://github.com/FELTRINCyril/Sorted-releases/releases/latest">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            Télécharger pour Mac
+          </a>
+          <p class="download-meta js-download-meta">Dernière version sur GitHub</p>
+        </div>
+        <p class="download-req">macOS 26 - Mac Apple Silicon ou Intel - Gratuit</p>
+        <p class="platform-note js-platform-note js-live" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-cols">
+        <div>
+          <h2 class="footer-h">Versions</h2>
+          <ul>
+            <li class="js-soon"><span class="footer-soon">Première version bientôt</span></li>
+            <li class="js-live" hidden><a class="js-download" href="https://github.com/FELTRINCyril/Sorted-releases/releases/latest">Dernière version</a></li>
+            <li><a href="versions.html">Toutes les versions</a></li>
+            <li class="js-live" hidden><a class="js-notes" href="versions.html">Notes de version</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Vos retours</h2>
+          <ul>
+            <li><a data-issue="probleme" href="https://github.com/FELTRINCyril/Sorted-releases/issues/new?template=probleme.yml">Signaler un problème</a></li>
+            <li><a data-issue="idee" href="https://github.com/FELTRINCyril/Sorted-releases/issues/new?template=idee.yml">Proposer une idée</a></li>
+            <li><a data-issue="question" href="https://github.com/FELTRINCyril/Sorted-releases/issues/new?template=question.yml">Poser une question</a></li>
+          </ul>
+        </div>
+        <div class="footer-legal">
+          <h2 class="footer-h">À propos</h2>
+          <p>Sorted est une app indépendante, gratuite, sans publicité ni pisteur. Ce site ne dépose aucun cookie.</p>
+        </div>
+      </div>
+      <p class="footer-note">GitHub est une marque de GitHub, Inc. Mac et macOS sont des marques d'Apple Inc. Claude Code est un produit d'Anthropic. Sorted n'est affilié à aucune de ces sociétés.</p>
+    </div>
+  </footer>
+</body>
+</html>

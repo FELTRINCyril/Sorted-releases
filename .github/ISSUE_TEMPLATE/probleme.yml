@@ -1,0 +1,82 @@
+name: Signaler un problème
+description: Quelque chose ne fonctionne pas comme prévu dans Sorted.
+title: "[Problème] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > **Ce message sera public.** Tout le monde peut lire les issues de ce dépôt.
+        > Sorted affiche vos dépôts GitHub : n'y collez **jamais** de jeton d'accès ni de mot de
+        > passe, ni le nom d'un dépôt privé ou d'un projet que vous ne voulez pas rendre public,
+        > même dans une capture d'écran. Masquez-les avant d'envoyer.
+
+  - type: input
+    id: version-sorted
+    attributes:
+      label: Version de Sorted
+      description: "Dans Sorted : Réglages > Mises à jour > Version installée (par exemple 0.1.0 (1))."
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: version-systeme
+    attributes:
+      label: Version de macOS
+      description: Menu Pomme > À propos de ce Mac.
+      placeholder: "macOS 27.2.1"
+    validations:
+      required: true
+
+  - type: input
+    id: modele
+    attributes:
+      label: Modèle de Mac
+      placeholder: "MacBook Air M2, 2022"
+    validations:
+      required: false
+
+  - type: textarea
+    id: ce-qui-sest-passe
+    attributes:
+      label: Ce qui s'est passé
+      description: Décrivez le problème, et le message d'erreur exact s'il y en a un.
+    validations:
+      required: true
+
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Ce qui était attendu
+    validations:
+      required: true
+
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes pour reproduire
+      description: Si vous savez comment faire réapparaître le problème.
+      placeholder: |
+        1. Ouvrir un projet
+        2. Cliquer sur un dépôt
+        3. ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: captures
+    attributes:
+      label: Captures d'écran (facultatif)
+      description: Glissez vos images ici. Vérifiez d'abord qu'aucun nom de dépôt privé n'y apparaît.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confidentialite
+    attributes:
+      label: Confidentialité
+      options:
+        - label: Je n'ai mis aucune information personnelle (jeton d'accès, nom de dépôt privé) dans ce message.
+          required: true
