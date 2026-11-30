@@ -112,16 +112,58 @@
     status.textContent = "Aucune version publiée pour l'instant.";
   }
 
-  function render(list) {
+  // ----- Beta versions: hidden until asked for. The choice is kept on this
+  // device; a link to versions.html?beta=1 or to the anchor of a beta shows
+  // them directly.
+  var BETA_KEY = "sorted-show-beta";
+  var showBeta = /[?&]beta=1(?:&|$)/.test(location.search);
+  if (!showBeta) {
+    try { showBeta = window.localStorage.getItem(BETA_KEY) === "1"; } catch (e) { /* no storage */ }
+  }
+  var toggle = null;
+
+  function hashId() {
+    var id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) { /* malformed anchor: use it as is */ }
+    return id;
+  }
+
+  function renderToggle(all) {
+    if (toggle || !all.some(function (r) { return r.beta; })) return;
+    toggle = el("label", "beta-toggle");
+    var input = el("input");
+    input.type = "checkbox";
+    input.checked = showBeta;
+    input.addEventListener("change", function () {
+      showBeta = input.checked;
+      try { window.localStorage.setItem(BETA_KEY, showBeta ? "1" : "0"); } catch (e) { /* no storage */ }
+      render(all);
+    });
+    toggle.appendChild(input);
+    toggle.appendChild(el("span", null, "Afficher les versions bêta"));
+    box.parentNode.insertBefore(toggle, box);
+  }
+
+  function render(all) {
+    // An anchor to a beta (from the app or the home page) shows the betas.
+    var wanted = hashId();
+    if (!showBeta && all.some(function (r) { return r.beta && "v" + r.version === wanted; })) showBeta = true;
+    renderToggle(all);
+    if (toggle) toggle.querySelector("input").checked = showBeta;
+    var list = all.filter(function (r) { return showBeta || !r.beta; });
     if (!list.length) { renderEmpty(); return; }
     box.textContent = "";
-    var latest = list.filter(function (r) { return r.dmg; })[0];
+    var latest = list.filter(function (r) { return r.dmg && !r.beta; })[0];
+    var latestBeta = list.filter(function (r) { return r.dmg; })[0];
+    if (latestBeta && !latestBeta.beta) latestBeta = null;
     list.forEach(function (r) {
       var art = el("article", "release");
       art.id = "v" + r.version;
       var head = el("header", "release-head");
       head.appendChild(el("h2", null, "Sorted " + r.version));
       if (r === latest) head.appendChild(el("span", "release-tag", "Dernière version"));
+      else if (r === latestBeta) head.appendChild(el("span", "release-tag is-beta", "Dernière bêta"));
+      else if (r.beta) head.appendChild(el("span", "release-tag is-beta is-old", "Bêta"));
       else if (!r.dmg) head.appendChild(el("span", "release-tag is-old", "Historique"));
       var meta = frenchDate(r.date);
       if (r.build) meta = (meta ? meta + " - " : "") + "build " + r.build;
@@ -144,7 +186,7 @@
         path.setAttribute("d", "M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14");
         icon.appendChild(path);
         a.appendChild(icon);
-        a.appendChild(document.createTextNode("Télécharger la " + r.version));
+        a.appendChild(document.createTextNode("Télécharger la " + (r.beta ? "bêta " : "") + r.version));
         foot.appendChild(a);
         foot.appendChild(el("span", "release-size", r.dmg.name + " - " + P.megabytes(r.dmg.size) + " Mo"));
         art.appendChild(foot);
@@ -152,8 +194,7 @@
       box.appendChild(art);
     });
     // The notes arrive after the first paint: honour #v0.1.0 links now.
-    var id = location.hash.slice(1);
-    try { id = decodeURIComponent(id); } catch (e) { /* malformed anchor: use it as is */ }
+    var id = hashId();
     var target = id && document.getElementById(id);
     if (target) target.scrollIntoView();
     status.textContent = list.length + (list.length > 1 ? " versions chargées." : " version chargée.");

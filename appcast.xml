@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mises a jour de Sorted (Sparkle). Ecrit par scripts/publish.sh du depot du code : ne
+     pas modifier a la main. Une version sans <sparkle:channel> est stable et proposee a
+     tous ; une version du canal "beta" n'est proposee qu'aux apps qui ont active
+     "Recevoir les versions beta". -->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Sorted</title>
+    <link>https://feltrincyril.github.io/Sorted-releases/</link>
+    <description>Versions de Sorted</description>
+    <language>fr</language>
+    <!-- versions : la plus recente en premier -->
+  </channel>
+</rss>

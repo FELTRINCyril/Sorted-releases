@@ -144,7 +144,7 @@
 
   // ===== Every release (versions page and feedback form) =================
   var RELEASES = "https://api.github.com/repos/" + REPO + "/releases?per_page=100";
-  var RELEASES_KEY = "sorted-releases-v1";
+  var RELEASES_KEY = "sorted-releases-v2";
 
   function parseVersion(tag) {
     var m = /^v?(\d+(?:\.\d+)*)(?:-(\d+))?$/.exec(tag || "");
@@ -164,7 +164,8 @@
 
   function shapeReleases(json) {
     if (!Array.isArray(json)) throw new Error("GitHub API: unexpected list");
-    return json.filter(function (r) { return !r.draft && !r.prerelease; }).map(function (r) {
+    // A GitHub "pre-release" is a beta version: kept, and marked as such.
+    return json.filter(function (r) { return !r.draft; }).map(function (r) {
       var v = parseVersion(r.tag_name);
       if (!v) return null;
       var asset = (r.assets || []).filter(function (a) { return DMG.test(a.name) && TRUSTED.test(a.browser_download_url) && typeof a.size === "number"; })[0];
@@ -172,6 +173,7 @@
         version: v.version,
         build: v.build,
         tag: r.tag_name,
+        beta: !!r.prerelease,
         date: r.published_at,
         body: typeof r.body === "string" ? r.body : "",
         dmg: asset ? { url: asset.browser_download_url, size: asset.size, name: asset.name } : null
@@ -181,6 +183,7 @@
 
   function validRelease(r) {
     return !!r && typeof r.version === "string" && typeof r.body === "string" && typeof r.tag === "string" &&
+      typeof r.beta === "boolean" &&
       (r.dmg === null || (TRUSTED.test(r.dmg.url) && typeof r.dmg.size === "number" && isFinite(r.dmg.size)));
   }
 
@@ -200,6 +203,25 @@
     });
     releasesPromise.catch(function () { releasesPromise = null; }); // retry on next use
     return releasesPromise;
+  }
+
+  // ===== Beta versions ====================================================
+  // A beta is a GitHub pre-release. The download buttons never point to one
+  // (releases/latest ignores them); when the newest version is a beta, the
+  // elements marked .js-beta offer it, with a link to its notes.
+  var betaNotes = document.querySelectorAll(".js-beta");
+  if (betaNotes.length && "fetch" in window && "Promise" in window) {
+    loadReleases().then(function (list) {
+      var newest = list.filter(function (r) { return r.dmg; })[0];
+      if (!newest || !newest.beta) return;
+      betaNotes.forEach(function (note) {
+        var link = note.querySelector("a");
+        if (!link) return;
+        link.href = "versions.html?beta=1#v" + newest.version;
+        link.textContent = "Essayer la version bêta " + newest.version;
+        note.hidden = false;
+      });
+    }).catch(function () { /* the page keeps its state */ });
   }
 
   // For versions.js (same origin, loaded after this file).
