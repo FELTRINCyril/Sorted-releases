@@ -11,6 +11,16 @@
     <language>fr</language>
     <!-- versions : la plus recente en premier -->
     <item>
+      <title>Sorted 0.1.2</title>
+      <pubDate>Tue, 01 Dec 2026 09:52:48 GMT</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
+      <sparkle:channel>beta</sparkle:channel>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://feltrincyril.github.io/Sorted-releases/versions.html#v0.1.2</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/FELTRINCyril/Sorted-releases/releases/download/v0.1.2/Sorted-0.1.2.dmg" length="6398216" type="application/octet-stream" sparkle:edSignature="eWSzLbfVpPO5Zg9WxzymeMK+rsCtB6TaCDDH1Hy1MbKYBZyKPZDDw/XBLLr/C4M2Ag0mreivYzj6hqpyq7aUDg=="/>
+    </item>
+    <item>
       <title>Sorted 0.1.1</title>
       <pubDate>Mon, 30 Nov 2026 08:23:49 GMT</pubDate>
       <sparkle:version>2</sparkle:version>
